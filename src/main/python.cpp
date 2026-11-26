@@ -9,14 +9,14 @@ An agent that runs Python3 scripts
 Author(s): Paolo Bosetti
 */
 #include "../python_interpreter.hpp"
-#include <agent.hpp>
+#include <mads/agent.hpp>
 #include <cppy3/cppy3.hpp>
 #include <cppy3/utils.hpp>
 #include <cstdlib>
 #include <cxxopts.hpp>
-#include <mads.hpp>
+#include <mads/mads.hpp>
 #include <optional>
-#include <agent_app.hpp>
+#include <mads/agent_app.hpp>
 
 using namespace std;
 using namespace cxxopts;

@@ -15,7 +15,7 @@ Common header for source, filter and sink python plugins
 #include <string>
 #include <vector>
 #include <iostream>
-#include <exec_path.hpp>
+#include <mads/exec_path.hpp>
 #include <rang.hpp>
 
 using namespace std;

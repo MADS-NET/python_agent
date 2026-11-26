@@ -43,17 +43,10 @@ endif()
 file(TO_CMAKE_PATH "${MADS_PREFIX}" MADS_PREFIX)
 message(STATUS "MADS_PREFIX: ${MADS_PREFIX}")
 # Only look into MADS_PREFIX, so that we never pick up a different MADS install
-# than the one `mads -p` (or MADS_ROOT) points to.
-find_package(Mads 2.5 CONFIG REQUIRED PATHS "${MADS_PREFIX}" NO_DEFAULT_PATH)
+# than the one `mads -p` (or MADS_ROOT) points to. Mads::Mads also carries the
+# vendored nlohmann/json, toml++, cxxopts, rang and zmq headers.
+find_package(Mads 3.0 REQUIRED PATHS "${MADS_PREFIX}" NO_DEFAULT_PATH)
 message(STATUS "Mads version: ${Mads_VERSION} (${Mads_DIR})")
-# nlohmann/json, toml++, cxxopts and rang are taken from the MADS install, so
-# that this agent is compiled against the very same headers as libMadsCore.
-get_target_property(MADS_INCLUDE_DIR Mads::Mads INTERFACE_INCLUDE_DIRECTORIES)
-foreach(_mads_hdr agent.hpp nlohmann/json.hpp toml++/toml.hpp cxxopts.hpp rang.hpp)
-  if(NOT EXISTS "${MADS_INCLUDE_DIR}/${_mads_hdr}")
-    message(FATAL_ERROR "MADS install in ${MADS_INCLUDE_DIR} does not provide ${_mads_hdr}")
-  endif()
-endforeach()
 if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
   set_property(CACHE CMAKE_INSTALL_PREFIX PROPERTY VALUE "${MADS_PREFIX}")
 endif()
@@ -155,8 +148,6 @@ if (APPLE)
   if(PYTHON_AGENT_BUNDLE_PYTHON)
     list(APPEND CMAKE_INSTALL_RPATH "@executable_path/../python-runtime/lib")
   endif()
-  include_directories(/opt/homebrew/include)
-  link_directories(/opt/homebrew/lib)
 else()
   set(CMAKE_INSTALL_RPATH "\$ORIGIN/../lib;/usr/local/lib")
   if(PYTHON_AGENT_BUNDLE_PYTHON)
@@ -194,9 +185,6 @@ endif()
 
 
 # INSTALL ######################################################################
-if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
-  set_property(CACHE CMAKE_INSTALL_PREFIX PROPERTY VALUE ${USR_DIR})
-endif()
 install(TARGETS ${TARGET_LIST}
   LIBRARY DESTINATION lib
   RUNTIME DESTINATION bin
