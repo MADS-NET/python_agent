@@ -50,14 +50,14 @@ jobs:
             pbs_triple: aarch64-unknown-linux-gnu
 
           - name: macOS arm64
-            os: macos-15
+            os: macos-latest
             package: macos-arm64
             mads_asset: "*Darwin-universal.sh"
             cmake_osx_architectures: "arm64"
             pbs_triple: aarch64-apple-darwin
 
           - name: macOS x86_64
-            os: macos-14
+            os: macos-15
             package: macos-x86_64
             mads_asset: "*Darwin-universal.sh"
             cmake_osx_architectures: "x86_64"
